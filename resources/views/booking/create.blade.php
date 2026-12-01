@@ -300,7 +300,7 @@
             <small class="text-muted">Klik slot jam hijau (bisa pilih beberapa jam berurutan)</small>
           </div>
           <div style="min-width: 170px;">
-            <input type="date" id="scheduleDateInput" class="form-control form-control-sm border py-2" value="{{ $selectedDate }}" min="{{ date('Y-m-d') }}">
+            <input type="date" id="scheduleDateInput" class="form-control form-control-sm border py-2" value="{{ $selectedDate }}">
           </div>
         </div>
 
@@ -318,10 +318,6 @@
             <div class="d-flex align-items-center gap-2">
               <span class="rounded-pill px-2 py-0.5 text-white bg-danger fw-bold" style="font-size:0.7rem;">LOCKED</span>
               <span class="text-muted">Terbooking</span>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="rounded-pill px-2 py-0.5 text-muted bg-secondary bg-opacity-25 fw-bold" style="font-size:0.7rem;">LEWAT</span>
-              <span class="text-muted">Tidak Tersedia</span>
             </div>
           </div>
 

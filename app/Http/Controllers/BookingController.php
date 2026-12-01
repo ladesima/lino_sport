@@ -44,9 +44,6 @@ class BookingController extends Controller {
             $slotEnd   = Carbon::parse($date . ' ' . sprintf('%02d:00:00', $hour + 1));
             $slotPrice = Rate::getPrice($court->sport, $slotStart);
             $sessionType = ($hour >= 16) ? 'Pukul 16.00 - 23.00' : 'Pukul 08.00 - 16.00';
-            
-            // 1. Jam sudah lewat dari waktu realtime sekarang
-            $isPast = $slotEnd <= $now || $slotStart <= $now;
 
             $bookingMatch = $bookings->first(function ($b) use ($slotStart, $slotEnd) {
                 $bStart = Carbon::parse($b->start_dt);
@@ -66,9 +63,6 @@ class BookingController extends Controller {
                     'user_name' => $bookingMatch->display_name,
                     'status' => $bookingMatch->status,
                 ];
-            } elseif ($isPast) {
-                $status = 'disabled';
-                $badge  = 'Lewat';
             }
 
             $slots[] = [
@@ -124,19 +118,13 @@ class BookingController extends Controller {
 
         $start = Carbon::parse($request->date . ' ' . $request->start_time);
         $end   = Carbon::parse($request->date . ' ' . $request->end_time);
-        $now   = Carbon::now();
 
-        // 1. Validasi jam sudah lewat dari waktu saat ini
-        if ($start <= $now) {
-            return back()->withErrors(['start_time' => 'Jam bermain yang dipilih sudah lewat dari waktu saat ini.'])->withInput();
-        }
-
-        // 2. Validasi urutan waktu
+        // 1. Validasi urutan waktu
         if ($end <= $start) {
             return back()->withErrors(['end_time' => 'Waktu selesai harus setelah waktu mulai.'])->withInput();
         }
 
-        // 3. Validasi jam operasional (08:00 - 23:00)
+        // 2. Validasi jam operasional (08:00 - 23:00)
         if ($start->format('H:i') < '08:00' || $end->format('H:i') > '23:00') {
             return back()->withErrors(['start_time' => 'Jam harus berada dalam rentang operasional 08:00 - 23:00.'])->withInput();
         }
