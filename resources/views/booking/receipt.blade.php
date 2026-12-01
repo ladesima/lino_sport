@@ -70,6 +70,14 @@
       border-color: #000000 !important;
     }
 
+    .receipt-logo {
+      width: 46px;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(150%);
+      margin-bottom: 4px;
+    }
+
     .divider {
       border: none;
       border-top: 1px dashed #000000 !important;
@@ -190,6 +198,7 @@
   <div class="receipt-wrapper" id="receiptSheet">
 
     <div class="text-center">
+      <img src="{{ asset('images/logo.png') }}" alt="Logo Lino Sport Center" class="receipt-logo">
       <div class="fw-bold" style="font-size: 0.96rem; letter-spacing: 0.5px;">LINO SPORT CENTER</div>
       <div style="font-size: 0.72rem;">WA: 0823-4379-7911</div>
     </div>
