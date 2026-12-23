@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 class AdminMiddleware {
     public function handle(Request $request, Closure $next) {
+        return response()->view('home', [], 503);
+
         if (!auth()->check()) {
             return redirect()->route('login');
         }

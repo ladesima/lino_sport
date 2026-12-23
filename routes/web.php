@@ -44,7 +44,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 // =========================================================================
 // 3. ADMIN PANEL
 // =========================================================================
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['admin', 'auth'])->prefix('admin')->name('admin.')->group(function () {
     // A. Menu Operasional (Dapat diakses oleh Admin Utama & seluruh User Admin):
     //    1. Dashboard
     //    2. Jadwal Lapangan

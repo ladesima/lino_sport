@@ -12,6 +12,8 @@ class AuthController extends Controller
      */
     public function showLoginForm()
     {
+        return response()->view('home', [], 503);
+
         if (Auth::check() && Auth::user()->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
@@ -23,6 +25,8 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
+        return response()->view('home', [], 503);
+
         $credentials = $request->validate([
             'email'    => 'required|email',
             'password' => 'required',
